@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8W3M4HEWTH"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-8W3M4HEWTH', { send_page_view: false });
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jardinage</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/jardinage.css">
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION — une seule, partagée -->
+    <nav class="site-nav" aria-label="Navigation principale">
+        <div class="nav-logo">
+            <a href="index.html"><img class="logo-icon" src="assets/img/logo.svg" alt="Logo" width="48" height="48"></a>
+            <a href="index.html"><img class="logo-word" src="assets/img/LFNF.svg" alt="L'union fait la force"
+                    width="160" height="48"></a>
+        </div>
+        <ul class="nav-links" role="list">
+            <li class="nav-item-group">
+                <a href="#illustration" data-page="illustration">
+                    <img src="assets/img/btn-1.gif" alt=""> Illustration
+                    <button class="nav-toggle" aria-expanded="false" aria-label="Afficher les sous-sections">
+                        <svg class="nav-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </a>
+                <ul class="nav-sub" aria-hidden="true">
+                    <li><a href="#illu-1" data-page="illustration"><img src="assets/img/btn-1.gif" alt=""> Partie I</a>
+                    </li>
+                    <li><a href="#illu-2" data-page="illustration"><img src="assets/img/btn-1.gif" alt=""> Partie II</a>
+                    </li>
+                    <li><a href="#illu-3" data-page="illustration"><img src="assets/img/btn-1.gif" alt=""> Partie
+                            III</a></li>
+                </ul>
+            </li>
+            <li><a href="#animation" data-page="animation"> <img src="assets/img/btn-1.gif" alt=""> Animation</a></li>
+            <li class="nav-item-group">
+                <a href="#bd" data-page="bd">
+                    <img src="assets/img/btn-1.gif" alt=""> BD
+                    <button class="nav-toggle" aria-expanded="false" aria-label="Afficher les chapitres">
+                        <svg class="nav-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </a>
+                <ul class="nav-sub" aria-hidden="true">
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch1"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 1</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch2"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 2</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch3"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 3</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch4"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 4</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch5"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 5</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch6"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 6</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch7"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 7</a>
+                    </li>
+                    <li><a href="#bd" data-page="bd" data-manga-open="ch8"><img src="assets/img/btn-1.gif" alt="">
+                            Chapitre 8</a>
+                    </li>
+                </ul>
+            <li><a href="#webdesign" data-page="webdesign"> <img src="assets/img/btn-1.gif" alt=""> Webdesign</a></li>
+            <li><a href="#blog" data-page="blog"> <img src="assets/img/btn-1.gif" alt=""> Blog</a></li>
+            <li><a href="#actualites" data-page="actualites" class="nav-restricted"><img src="assets/img/btn-1.gif"
+                        alt="actualités"> Actualités</a>
+        </ul>
+    </nav>
+    <main class="site-main">
+
+        <!-- jardinage -->
+        <section id="index" class="page" aria-label="jardinage">
+            <p class="page-title">jardinage</p>
+            <article class="jardinage">
+                <article class="tomates">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/tomates.jpg" alt="Tomates cerises rouges mûres sur pied"
+                            width="400" height="300" loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Tomate cerise</strong>
+                            <em>Solanum lycopersicum</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false" data-target="saison-tomates">
+                                Saison
+                            </button>
+                            <div id="saison-tomates" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des tomates">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/concombre.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/basilic.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/felix.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/ginger.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/melon.png" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/menthe.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/pasteque.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/poivron.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/salade.jpg" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Comncombre</strong>
+                            <em>Cucumis sativus</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false"
+                                data-target="saison-concombre">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Concombre">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+                <!-- Deuxième légume, IDs différents -->
+                <article class="concombre">
+                    <figure>
+                        <img src="assets/img/jardinage/legumes/zepiard.webp" alt="Concombre" width="400" height="300"
+                            loading="lazy" decoding="async">
+                        <figcaption>
+                            <strong>Zepinard</strong>
+                            <em>épinard sauvage</em>
+                        </figcaption>
+                    </figure>
+                    <ul class="menu">
+                        <li>
+                            <button class="toggleBtn" type="button" aria-expanded="false" data-target="saison-zepinard">
+                                Saison
+                            </button>
+                            <div id="saison-concombre" hidden>
+                                <img src="assets/img/jardinage/saison/s-tomates.png" alt="Saison des Zepinad">
+                            </div>
+                        </li>
+                        <li>Transformation</li>
+                        <li>Conservation</li>
+                    </ul>
+                </article>
+            </article>
+        </section>
+
+    </main>
+</body>
+<script src="js/app.js" defer></script>
+
+<!-- GA4 SPA PAGE VIEW TRACKING -->
+<script>
+    function sendPageView() {
+        var pagePath = window.location.pathname + window.location.hash;
+        gtag('event', 'page_view', {
+            page_path: pagePath,
+            page_location: window.location.href,
+            page_title: document.title
+        });
+        console.log('GA4 page_view envoyé:', pagePath);
+    }
+    sendPageView();
+    window.addEventListener('hashchange', sendPageView);
+    window.addEventListener('popstate', sendPageView);
+</script>
+<script>
+    // Sélectionne TOUS les boutons toggle d'un coup
+    document.querySelectorAll('.toggleBtn').forEach(btn => {
+
+        btn.addEventListener('click', () => {
+            // Trouve la cible via data-target
+            const cible = document.getElementById(btn.dataset.target);
+            if (!cible) return; // sécurité
+
+            const estVisible = !cible.hidden;
+
+            cible.hidden = estVisible;
+            btn.ariaExpanded = String(!estVisible);
+        });
+
+    });
+</script>
+
+</html>

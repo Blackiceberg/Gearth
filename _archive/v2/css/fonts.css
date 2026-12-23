@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Beirut';
+  src: url('../font/Beirut.woff2') format('woff2'),
+       url('../font/Beirut.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: '.Beirut PUA';
+  src: url('../font/BeirutPUA.woff2') format('woff2'),
+       url('../font/BeirutPUA.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}

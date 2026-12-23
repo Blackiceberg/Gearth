@@ -1,0 +1,92 @@
+/* --- jardinage --- */
+
+
+
+.jardinage article {
+    display: flex;
+}
+
+.jardinage {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+}
+
+
+.jardinage img {
+    width: 15em;
+    border-radius: 10%;
+    height: 15em;
+    object-fit: cover;
+    margin-right: 1em;
+}
+
+.jardinage figcaption {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.jardinage strong {
+    font-size: 1.9em;
+}
+
+.jardinage .titre {
+    font-size: 1em;
+    text-decoration: underline;
+
+}
+
+.menu {
+
+    display: flex;
+}
+
+.menu li {
+    display: flex;
+    flex-direction: column;
+    margin: 0 2em 0;
+    position: relative;
+    /* ← le parent de référence */
+}
+
+.menu li img {
+    position: absolute;
+    /* ← plus fixed → se positionne par rapport au li */
+    top: 2em;
+    /* juste sous le bouton */
+    left: 0;
+    width: 30em;
+    height: auto;
+    /* ← laisse le ratio naturel */
+    border-radius: 0;
+    z-index: 10;
+    /* passe au-dessus des autres éléments */
+}
+
+.menu li div {
+    position: absolute;
+    top: 2.5em;
+    left: 0;
+    width: 38em;
+    height: 14em;
+    /* hauteur de la zone souhaitée */
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+/* L'image remplit ce conteneur à 100% */
+.menu li div img {
+    position: static;
+    /* plus absolute — le div s'en charge */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* recadre proprement sans déformer */
+    display: block;
+}
+
+.tomates {
+    position: relative;
+}

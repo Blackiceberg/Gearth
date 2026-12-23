@@ -1,0 +1,104 @@
+body {
+    background-color: black;
+    color: white;
+}
+
+div.contenaire {
+    display: flex;
+    justify-content: center;
+    /* ou flex-end, ou gap réduit */
+    align-items: center;
+    gap: 10px;
+    /* réduis ce gap si trop grand */
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo>:nth-child(2) {
+    height: 170px;
+}
+
+.logo img {
+    height: 5em;
+
+}
+
+.logo>:nth-child(2) img {
+    width: 40em;
+    height: 10em;
+}
+
+nav {
+    display: flex;
+}
+
+nav.btn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3em;
+}
+
+.btn a img {
+    width: 2em;
+    display: flex;
+    flex-direction: column;
+}
+
+.btn a {
+    color: #FFF;
+    display: flex;
+    text-decoration: none;
+    font-family: monospace;
+    gap: 10px;
+    align-items: center;
+}
+
+.cadre {
+    display: flex;
+    width: 55%;
+    flex-direction: column;
+}
+
+.cadre p,
+.cadre a {
+    margin: 0;
+    font-family: 'Beirut';
+    font-size: 3rem;
+    color: #ffc400;
+    /* ton jaune */
+}
+
+.cadre p:first-child {
+    align-self: flex-start;
+    margin-bottom: -3.8rem;
+    margin-left: -1em;
+    z-index: 1;
+}
+
+.cadre p:last-child,
+.cadre a {
+    align-self: flex-end;
+    margin-top: -4rem;
+    margin-right: 0em;
+    font-size: 4em;
+    z-index: 2;
+    text-decoration: none;
+}
+
+.cadre img {
+
+    align-self: center;
+    width: 100%;
+}
+
+.blackiceberg {
+    position: absolute;
+    bottom: 0em;
+    right: 0;
+    width: 10em;
+}

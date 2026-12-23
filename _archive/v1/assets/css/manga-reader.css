@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Manga Reader Overlay Stylesheet
+   ========================================================================== */
+
+/* Dark Overlay Backdrop */
+.manga-reader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 10, 10, 0.97);
+    z-index: 99999;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.manga-reader-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Header Bar */
+.manga-reader-header {
+    width: 100%;
+    padding: 15px 30px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100001;
+}
+
+.manga-reader-title {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.manga-reader-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Styled Selects and Buttons */
+.manga-reader-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.manga-reader-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.manga-reader-select option {
+    background: #111;
+    color: #fff;
+}
+
+.manga-reader-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.manga-reader-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.manga-close-btn {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Image Container Area */
+.manga-reader-body {
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Reader image element */
+.manga-reader-img {
+    max-height: 82vh;
+    max-width: 90vw;
+    object-fit: contain;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    transition: transform 0.2s ease, opacity 0.15s ease;
+}
+
+/* Interactive Navigation Zones */
+.manga-nav-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 100000;
+}
+
+.manga-nav-zone-left {
+    left: 0;
+}
+
+.manga-nav-zone-right {
+    right: 0;
+}
+
+/* Zone visual hints on hover */
+.manga-nav-zone:hover {
+    opacity: 1;
+}
+
+/* Navigation Arrow Hint Overlay */
+.manga-nav-hint {
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Custom visual hints based on direction */
+.manga-nav-zone-left .manga-nav-hint::before {
+    content: "←";
+}
+.manga-nav-zone-right .manga-nav-hint::after {
+    content: "→";
+}
+
+/* Webtoon vertical scroll layout */
+.manga-reader-overlay.mode-webtoon {
+    overflow-y: auto;
+    display: none;
+}
+
+.manga-reader-overlay.mode-webtoon.active {
+    display: block;
+}
+
+.manga-reader-overlay.mode-webtoon .manga-reader-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+    padding: 40px 10px 120px 10px;
+    gap: 15px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.manga-reader-overlay.mode-webtoon .manga-reader-img {
+    max-height: none;
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.manga-reader-overlay.mode-webtoon .manga-nav-zone {
+    display: none;
+}
+
+/* Footer Bar */
+.manga-reader-footer {
+    width: 100%;
+    padding: 15px 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    z-index: 100001;
+}
+
+.manga-reader-progress-wrapper {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.manga-reader-progress-bar {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+}
+
+.manga-reader-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 3px;
+    transition: width 0.1s ease;
+}
+
+/* Page Thumbnails strip for quick jump */
+.manga-thumbnails-strip {
+    display: flex;
+    gap: 8px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 5px 0 10px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.3) transparent;
+}
+
+.manga-thumbnails-strip::-webkit-scrollbar {
+    height: 4px;
+}
+
+.manga-thumbnails-strip::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+}
+
+.manga-thumb-item {
+    height: 60px;
+    width: 45px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.manga-thumb-item:hover {
+    opacity: 0.9;
+}
+
+.manga-thumb-item.active {
+    opacity: 1;
+    border-color: #fff;
+}
+
+/* Toast popup messages */
+.manga-reader-toast {
+    position: fixed;
+    bottom: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    z-index: 100002;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.manga-reader-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
