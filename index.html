@@ -12,9 +12,11 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fantaryou — Portfolio</title>
+  <meta name="theme-color" content="#08080b">
+  <title>G-earth</title>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/liquid-2026.css?v=2033">
 </head>
 
 
@@ -44,7 +46,6 @@
           <li><a href="#illu-3" data-page="illustration"><img src="assets/img/btn-1.gif" alt=""> Partie III</a></li>
         </ul>
       </li>
-      <li><a href="#animation" data-page="animation"> <img src="assets/img/btn-1.gif" alt=""> Animation</a></li>
       <li class="nav-item-group">
         <a href="#bd" data-page="bd">
           <img src="assets/img/btn-1.gif" alt=""> BD
@@ -73,134 +74,276 @@
           <li><a href="#bd" data-page="bd" data-manga-open="ch8"><img src="assets/img/btn-1.gif" alt=""> Chapitre 8</a>
           </li>
         </ul>
-      <li><a href="#webdesign" data-page="webdesign"> <img src="assets/img/btn-1.gif" alt=""> Webdesign</a></li>
+      </li>
+      <li><a href="https://hammani.org/" target="_blank" rel="noopener"> <img src="assets/img/btn-1.gif" alt=""> Boutique</a></li>
+      <li><a href="#game" data-page="game"> <img src="assets/img/btn-1.gif" alt=""> Game</a></li>
       <li><a href="#blog" data-page="blog"> <img src="assets/img/btn-1.gif" alt=""> Blog</a></li>
-      <li><a href="#actualites" data-page="actualites" class="nav-restricted"><img src="assets/img/btn-1.gif"
-            alt="actualités"> Actualités</a>
+      <li><a href="#actualites" data-page="actualites" class="nav-restricted"><img src="assets/img/btn-1.gif" alt="actualités"> Actualités</a></li>
     </ul>
   </nav>
 
   <main class="site-main">
 
     <!-- ACCUEIL -->
-    <section id="index" class="page" aria-label="Accueil">
-      <div class="hero-layout">
-        <div class="hero-cadre">
-          <section class="shemar">
-            <h1>le Shemar</h1>
-            <section class="produits">
-              <span class="label-top" lang="ar">الجمهورية الإسلامية</span>
-              <article class="product">
-                <a href="https://hammani.org/produit/t-shirt-col-montant-ecologique-unisexe/" target="_blank">
-                  <img src="assets/img/model-1.jpg" alt="T-shirt Col Montant Écologique Unisexe">
-                </a>
-              </article>
-              <article class="product">
-                <a href="#">
-                  <img src="assets/img/manettePS4.webp" alt="manette ps4">
-                </a>
-              </article>
-              <article class="product">
-                <a href="#">
-                  <img src="assets/img/Sony-PSP-1000-Body.webp" alt="Sony-PSP-1000-Body">
-                </a>
-              </article>
-              <article class="product">
-                <a href="#">
-                  <img src="assets/img/gingerFight.jpg" alt="gingerFight">
-                </a>
-              </article>
-              <a href="#bd" data-page="bd" class="label-bottom">الفيدرالية للقمر</a>
-            </section>
-          </section>
-
-
+    <section id="index" class="page page-home" aria-label="Accueil">
+      <div class="home-hero glass">
+        <div class="home-hero-copy">
+          <span class="eyebrow">G-earth</span>
+          <h1 class="home-title">Dessin, BD &amp; web<br><span>depuis le cœur.</span></h1>
+          <p class="home-lead">G-earth : le point d'entrée vers mes derniers contenus — bande dessinée, illustration, jeu et jardin.</p>
+          <div class="home-actions">
+            <button class="btn btn-primary" data-manga-open="ch8" id="homeLatestBtn">Lire le dernier chapitre</button>
+            <a class="btn btn-glass" href="#illustration" data-page="illustration">Voir la galerie</a>
+          </div>
+        </div>
+        <div class="home-hero-art" aria-hidden="true">
+          <img src="assets/img/illustrations/abstact/003.jpg" alt="">
+          <img src="assets/img/bd/fantaryou/8/0.jpg" alt="">
+          <img src="assets/img/illustrations/abstact/010.jpg" alt="">
         </div>
       </div>
+
+      <div class="section-head">
+        <h2 class="page-title">Derniers contenus</h2>
+        <span class="section-sub">Un aperçu par catégorie</span>
+      </div>
+      <div id="latestFeed" class="latest-feed" aria-live="polite"></div>
+
+      <div class="section-head">
+        <h2 class="page-title">Le Shemar</h2>
+      </div>
+      <section class="shemar" aria-label="Le Shemar">
+        <h1>le Shemar</h1>
+        <div class="produits">
+          <span class="label-top" lang="ar">الجمهورية الإسلامية</span>
+          <article class="product">
+            <a href="https://hammani.org/produit/t-shirt-col-montant-ecologique-unisexe/" target="_blank" rel="noopener">
+              <img src="assets/img/model-1.jpg" alt="T-shirt Col Montant Écologique Unisexe" loading="lazy">
+            </a>
+          </article>
+          <article class="product">
+            <a href="#"><img src="assets/img/manettePS4.webp" alt="manette ps4" loading="lazy"></a>
+          </article>
+          <article class="product">
+            <a href="#"><img src="assets/img/Sony-PSP-1000-Body.webp" alt="Sony-PSP-1000-Body" loading="lazy"></a>
+          </article>
+          <article class="product">
+            <a href="#"><img src="assets/img/gingerFight.jpg" alt="gingerFight" loading="lazy"></a>
+          </article>
+          <a href="#bd" data-page="bd" class="label-bottom">الفيدرالية للقمر</a>
+        </div>
+      </section>
+
       <a href="https://hammani.org/"><img class="hero-blackiceberg" src="assets/img/Blackiceberg.png" alt=""
           aria-hidden="true" loading="lazy"></a>
     </section>
 
     <!-- ILLUSTRATION -->
     <section id="illustration" class="page" aria-label="Illustration">
-      <p id="illu-1" class="page-title">Illustration</p>
-      <div class="card-gallery mode-illustration" aria-label="Galerie Illustration">
-        <img class="card-item" src="assets/img/illustrations/abstact/003.jpg" alt="Illustration 003" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/004.jpg" alt="Illustration 004" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/006.jpg" alt="Illustration 006" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/002.jpg" alt="Illustration 002" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/005.jpg" alt="Illustration 005" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/008.jpg" alt="Illustration 008" loading="lazy">
+      <div class="section-head">
+        <h2 class="page-title">Illustration</h2>
+        <span class="section-sub">Clique sur une image pour l'agrandir</span>
       </div>
-      <p id="illu-2" class="page-title">Illustration</p>
-      <div class="card-gallery mode-illustration" aria-label="Galerie Illustration">
-        <img class="card-item" src="assets/img/illustrations/abstact/003.jpg" alt="Illustration 003" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/004.jpg" alt="Illustration 004" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/006.jpg" alt="Illustration 006" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/002.jpg" alt="Illustration 002" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/005.jpg" alt="Illustration 005" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/008.jpg" alt="Illustration 008" loading="lazy">
-      </div>
-      <p id="illu-3" class="page-title">Illustration</p>
-      <div class="card-gallery mode-illustration" aria-label="Galerie Illustration">
-        <img class="card-item" src="assets/img/illustrations/abstact/003.jpg" alt="Illustration 003" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/004.jpg" alt="Illustration 004" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/006.jpg" alt="Illustration 006" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/002.jpg" alt="Illustration 002" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/005.jpg" alt="Illustration 005" loading="lazy">
-        <img class="card-item" src="assets/img/illustrations/abstact/008.jpg" alt="Illustration 008" loading="lazy">
-      </div>
-    </section>
 
-    <!-- ANIMATION -->
-    <section id="animation" class="page" aria-label="Animation">
-      <p class="page-title">Animation</p>
-      <div class="animation-grid">
-        <article class="animation-card">
-          <img src="assets/img/lesFilles.png" alt="Aperçu" loading="lazy">
-          <div class="animation-card-body">
-            <h3>Projet animation</h3>
-            <p>Remplace cette carte par tes vidéos.</p>
-          </div>
-        </article>
+      <div class="art-part">
+        <div class="art-part-head">
+          <p id="illu-1" class="art-part-title">Partie I</p>
+          <span class="art-count">6 planches</span>
+        </div>
+        <div class="art-grid" aria-label="Galerie Illustration, partie I">
+          <button class="art-card w2 h2" data-art="assets/img/illustrations/abstact/001.jpg" data-art-title="Illustration 001">
+            <img src="assets/img/illustrations/abstact/001.jpg" alt="Illustration 001" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card" data-art="assets/img/illustrations/abstact/002.jpg" data-art-title="Illustration 002">
+            <img src="assets/img/illustrations/abstact/002.jpg" alt="Illustration 002" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card" data-art="assets/img/illustrations/abstact/003.jpg" data-art-title="Illustration 003">
+            <img src="assets/img/illustrations/abstact/003.jpg" alt="Illustration 003" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card" data-art="assets/img/illustrations/abstact/004.jpg" data-art-title="Illustration 004">
+            <img src="assets/img/illustrations/abstact/004.jpg" alt="Illustration 004" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w2" data-art="assets/img/illustrations/abstact/005.jpg" data-art-title="Illustration 005">
+            <img src="assets/img/illustrations/abstact/005.jpg" alt="Illustration 005" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w2" data-art="assets/img/illustrations/abstact/006.jpg" data-art-title="Illustration 006">
+            <img src="assets/img/illustrations/abstact/006.jpg" alt="Illustration 006" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="art-part">
+        <div class="art-part-head">
+          <p id="illu-2" class="art-part-title">Partie II</p>
+          <span class="art-count">5 planches</span>
+        </div>
+        <div class="art-grid" aria-label="Galerie Illustration, partie II">
+          <button class="art-card w2 h2" data-art="assets/img/illustrations/abstact/007.jpg" data-art-title="Illustration 007">
+            <img src="assets/img/illustrations/abstact/007.jpg" alt="Illustration 007" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w2" data-art="assets/img/illustrations/abstact/008.jpg" data-art-title="Illustration 008">
+            <img src="assets/img/illustrations/abstact/008.jpg" alt="Illustration 008" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card" data-art="assets/img/illustrations/abstact/010.jpg" data-art-title="Illustration 010">
+            <img src="assets/img/illustrations/abstact/010.jpg" alt="Illustration 010" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card" data-art="assets/img/illustrations/abstact/011.jpg" data-art-title="Illustration 011">
+            <img src="assets/img/illustrations/abstact/011.jpg" alt="Illustration 011" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w2" data-art="assets/img/illustrations/abstact/014.jpg" data-art-title="Illustration 014">
+            <img src="assets/img/illustrations/abstact/014.jpg" alt="Illustration 014" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="art-part">
+        <div class="art-part-head">
+          <p id="illu-3" class="art-part-title">Partie III</p>
+          <span class="art-count">Dernière série · 3 planches</span>
+        </div>
+        <div class="art-grid" aria-label="Galerie Illustration, partie III">
+          <button class="art-card w2 h2" data-art="assets/img/illustrations/abstact/017.jpg" data-art-title="Illustration 017">
+            <img src="assets/img/illustrations/abstact/017.jpg" alt="Illustration 017" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w2 h2" data-art="assets/img/illustrations/abstact/018.jpg" data-art-title="Illustration 018">
+            <img src="assets/img/illustrations/abstact/018.jpg" alt="Illustration 018" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+          <button class="art-card w4" data-art="assets/img/illustrations/abstact/019.jpg" data-art-title="Illustration 019">
+            <img src="assets/img/illustrations/abstact/019.jpg" alt="Illustration 019" loading="lazy">
+            <span class="art-chip">Agrandir</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- BD -->
     <section id="bd" class="page" aria-label="Bande dessinée">
-      <p class="page-title">BD — Fantaryou</p>
-      <div class="card-gallery mode-bd" aria-label="Galerie BD">
-        <button class="card-item" data-manga-open="ch1" aria-label="Lire Chapitre 1">
-          <img src="assets/img/bd/fantaryou/1/0.jpg" alt="Couverture Chapitre 1" loading="lazy">
-          <span class="card-label">Chapitre 1</span>
+      <header class="bd-head">
+        <div>
+          <p class="page-title">Bande dessinée</p>
+          <h2 class="bd-title">Fantaryou</h2>
+          <p class="bd-sub">8 chapitres · lecture page par page ou en scroll vertical.</p>
+        </div>
+        <button id="bdContinue" class="btn btn-primary" data-chapter="ch8">▶ <span id="bdContinueLabel">Lire le chapitre 8</span></button>
+      </header>
+      <div class="chapter-grid" id="chapterGrid">
+        <button class="chapter-card" data-manga-open="ch1" data-chapter-card="ch1" aria-label="Lire le chapitre 1">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/1/0.jpg" alt="Couverture du chapitre 1" loading="lazy">
+            <span class="chapter-num">01</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 1</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch2" aria-label="Lire Chapitre 2">
-          <img src="assets/img/bd/fantaryou/2/0.jpg" alt="Couverture Chapitre 2" loading="lazy">
-          <span class="card-label">Chapitre 2</span>
+        <button class="chapter-card" data-manga-open="ch2" data-chapter-card="ch2" aria-label="Lire le chapitre 2">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/2/0.jpg" alt="Couverture du chapitre 2" loading="lazy">
+            <span class="chapter-num">02</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 2</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch3" aria-label="Lire Chapitre 3">
-          <img src="assets/img/bd/fantaryou/3/0.jpg" alt="Couverture Chapitre 3" loading="lazy">
-          <span class="card-label">Chapitre 3</span>
+        <button class="chapter-card" data-manga-open="ch3" data-chapter-card="ch3" aria-label="Lire le chapitre 3">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/3/0.jpg" alt="Couverture du chapitre 3" loading="lazy">
+            <span class="chapter-num">03</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 3</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch4" aria-label="Lire Chapitre 4">
-          <img src="assets/img/bd/fantaryou/4/0.jpg" alt="Couverture Chapitre 4" loading="lazy">
-          <span class="card-label">Chapitre 4</span>
+        <button class="chapter-card" data-manga-open="ch4" data-chapter-card="ch4" aria-label="Lire le chapitre 4">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/4/0.jpg" alt="Couverture du chapitre 4" loading="lazy">
+            <span class="chapter-num">04</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 4</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch5" aria-label="Lire Chapitre 5">
-          <img src="assets/img/bd/fantaryou/5/0.jpg" alt="Couverture Chapitre 5" loading="lazy">
-          <span class="card-label">Chapitre 5</span>
+        <button class="chapter-card" data-manga-open="ch5" data-chapter-card="ch5" aria-label="Lire le chapitre 5">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/5/0.jpg" alt="Couverture du chapitre 5" loading="lazy">
+            <span class="chapter-num">05</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 5</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch6" aria-label="Lire Chapitre 6">
-          <img src="assets/img/bd/fantaryou/6/0.jpg" alt="Couverture Chapitre 6" loading="lazy">
-          <span class="card-label">Chapitre 6</span>
+        <button class="chapter-card" data-manga-open="ch6" data-chapter-card="ch6" aria-label="Lire le chapitre 6">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/6/0.jpg" alt="Couverture du chapitre 6" loading="lazy">
+            <span class="chapter-num">06</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 6</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch7" aria-label="Lire Chapitre 7">
-          <img src="assets/img/bd/fantaryou/7/0.jpg" alt="Couverture Chapitre 7" loading="lazy">
-          <span class="card-label">Chapitre 7</span>
+        <button class="chapter-card" data-manga-open="ch7" data-chapter-card="ch7" aria-label="Lire le chapitre 7">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/7/0.jpg" alt="Couverture du chapitre 7" loading="lazy">
+            <span class="chapter-num">07</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 7</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
-        <button class="card-item" data-manga-open="ch8" aria-label="Lire Chapitre 8">
-          <img src="assets/img/bd/fantaryou/8/0.jpg" alt="Couverture Chapitre 8" loading="lazy">
-          <span class="card-label">Chapitre 8</span>
+        <button class="chapter-card is-new" data-manga-open="ch8" data-chapter-card="ch8" aria-label="Lire le chapitre 8">
+          <span class="chapter-cover">
+            <img src="assets/img/bd/fantaryou/8/0.jpg" alt="Couverture du chapitre 8" loading="lazy">
+            <span class="chapter-num">08</span>
+          <span class="chapter-badge">Nouveau</span>
+            <span class="chapter-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="chapter-body">
+            <span class="chapter-title">Chapitre 8</span>
+            <span class="chapter-pages" data-chapter-pages>— pages</span>
+            <span class="chapter-progress"><span class="chapter-progress-fill" data-chapter-fill></span></span>
+            <span class="chapter-state" data-chapter-state>Non commencé</span>
+          </span>
         </button>
       </div>
     </section>
@@ -214,132 +357,6 @@
       </div>
     </section>
 
-    <!-- WEBDESIGN -->
-    <section id="webdesign" class="page" aria-label="webdesign">
-      <p class="page-title">Webdesign</p>
-      <div class="animation-grid">
-        <a href="#wildescape" data-page="wildescape">
-          <article class="animation-card">
-            <img src="assets/img/webdesign/wildEscape.gif" alt="Aperçu" loading="lazy">
-            <div class="animation-card-body">
-              <h3>Wild Escape</h3>
-              <p>Site web mode et accesoires.</p>
-            </div>
-          </article>
-        </a>
-        <a href="#sesame" data-page="sesame">
-          <article class="animation-card">
-            <img class="bg-color-white" src="assets/img/webdesign/Sesame.png" alt="Aperçu" loading="lazy">
-            <div class="animation-card-body">
-              <h3>Sesame</h3>
-              <p>Livraison à domicile</p>
-            </div>
-          </article>
-        </a>
-        <a href="#vandome" data-page="vandome">
-          <article class="animation-card">
-            <img class="obj-fit-contain bg-color-white" src="assets/img/webdesign/vandom-paris.gif" alt="Aperçu"
-              loading="lazy">
-            <div class="animation-card-body">
-              <h3>Vandom Paris</h3>
-              <p>Site web de parfums et cosmétiques.</p>
-            </div>
-          </article>
-        </a>
-      </div>
-    </section>
-
-    <!-- WIldEscape -->
-    <section id="wildescape" class="page" aria-label="webdesign">
-      <h1>WildEscape</h1>
-      <ul>
-        <li>Client : WildEscape</li>
-        <li>Type : Site web e-commerce</li>
-        <li>Technologie : HTML, CSS, JavaScript</li>
-        <li>Année : 2024</li>
-      </ul>
-      <ul>
-        <li>- Direction artistique</li>
-        <li>- UI/UX design</li>
-        <li>- Développement front-end</li>
-      </ul>
-      <ul>
-        <li>- Wordpress</li>
-        <li>- WooCommerce</li>
-        <li>- Stripe</li>
-      </ul>
-      <ul>
-        <li>- Responsive</li>
-        <li>- hebergement OVH</li>
-        <li>- tunnel de vente</li>
-        <li>- Stripe</li>
-        <li>- paypal</li>
-      </ul>
-    </section>
-    <!-- Sesame -->
-    <section id="sesame" class="page" aria-label="webdesign">
-      <h1>Sesame</h1>
-      <ul>
-        <li>Client : Boulay</li>
-        <li>Type : Site web e-commerce</li>
-        <li>Technologie : HTML, CSS, JavaScript</li>
-        <li>Année : 2024</li>
-      </ul>
-      <ul>
-        <li>- Direction artistique</li>
-        <li>- UI/UX design</li>
-        <li>- Développement front-end</li>
-      </ul>
-      <ul>
-        <li>- Wordpress</li>
-        <li>- WooCommerce</li>
-        <li>- Stripe</li>
-      </ul>
-      <ul>
-        <li>- Responsive</li>
-        <li>- hebergement OVH</li>
-        <li>- tunnel de vente</li>
-        <li>- Stripe</li>
-        <li>- paypal</li>
-      </ul>
-    </section>
-    <!-- Vandome -->
-    <section id="vandome" class="page" aria-label="webdesign">
-      <h1>Vandom Paris</h1>
-      <ul>
-        <li>Client : WildEscape</li>
-        <li>Type : Site web e-commerce</li>
-        <li>Technologie : HTML, CSS, JavaScript</li>
-        <li>Année : 2024</li>
-      </ul>
-      <ul>
-        <li>- Direction artistique</li>
-        <li>- UI/UX design</li>
-        <li>- Développement front-end</li>
-      </ul>
-      <ul>
-        <li>- Wordpress</li>
-        <li>- WooCommerce</li>
-        <li>- Stripe</li>
-      </ul>
-      <ul>
-        <li>- Responsive</li>
-        <li>- hebergement OVH</li>
-        <li>- tunnel de vente</li>
-        <li>- Stripe</li>
-        <li>- paypal</li>
-      </ul>
-    </section>
-
-
-    <!--<section id="webdesign" class="page">
-      <p class="page-title">Webdesign</p>
-      <div class="coming-soon"><span class="icon">💻</span>
-        <h2>En construction</h2>
-        <p>Projets web à venir.</p>
-      </div>
-    </section>-->
-
     <!-- BLOG 
     <section id="blog" class="page">
       <p class="page-title">Blog</p>
@@ -349,12 +366,45 @@
       </div>
     </section> -->
 
+    <!-- GAME -->
+    <section id="game" class="page" aria-label="Game">
+      <div class="section-head">
+        <h2 class="page-title">Game</h2>
+        <span class="section-sub">Mes jeux et prototypes, jouables dans le navigateur</span>
+      </div>
+      <div class="game-grid">
+        <a class="game-card" href="https://ferme-premieres-recoltes-react-verc.vercel.app/" target="_blank" rel="noopener">
+          <span class="game-icon" aria-hidden="true">🌱</span>
+          <span class="game-title">Ferme des premières récoltes</span>
+          <span class="game-desc">Jeu de gestion de ferme, jouable directement dans le navigateur.</span>
+          <span class="game-cta">Jouer</span>
+        </a>
+      </div>
+    </section>
+
     <!-- BLOG -->
-    <section id="blog" class="page">
-      <p class="page-title">Blog</p>
-      <li><a href="#jardinage" data-page="jardinage"> Jardinage</a></li>
-      <h2>Cuisine</h2>
-      <h2>Architecture</h2>
+    <section id="blog" class="page" aria-label="Blog">
+      <div class="section-head">
+        <h2 class="page-title">Blog</h2>
+        <span class="section-sub">Carnets, jardin et réflexions</span>
+      </div>
+      <div class="blog-topics">
+        <a class="blog-topic" href="#jardinage" data-page="jardinage">
+          <span class="blog-topic-icon" aria-hidden="true">🌿</span>
+          <span class="blog-topic-title">Jardinage</span>
+          <span class="blog-topic-desc">Fiches des légumes et carnet de saison.</span>
+        </a>
+        <div class="blog-topic is-soon">
+          <span class="blog-topic-icon" aria-hidden="true">🍲</span>
+          <span class="blog-topic-title">Cuisine</span>
+          <span class="blog-topic-desc">Recettes et savoir-faire, bientôt.</span>
+        </div>
+        <div class="blog-topic is-soon">
+          <span class="blog-topic-icon" aria-hidden="true">🏛️</span>
+          <span class="blog-topic-title">Architecture</span>
+          <span class="blog-topic-desc">Formes, matériaux et habitat, bientôt.</span>
+        </div>
+      </div>
     </section>
 
     <!-- Jardinage -->
@@ -579,22 +629,17 @@
 
   <!-- MANGA READER — un seul overlay pour tout le site -->
   <div id="mangaReader" class="manga-reader-overlay" role="dialog" aria-modal="true" aria-label="Lecteur BD">
-    <header class="manga-reader-header">
-      <div class="nav-logo">
-        <a href="index.html"><img class="logo-icon" src="assets/img/logo.svg" alt="Logo" width="48" height="48"></a>
-        <a href="index.html"><img class="logo-word" src="assets/img/LFNF.svg" alt="L'union fait la force" width="160"
-            height="48"></a>
-      </div>
+    <header class="manga-reader-header glass">
       <span id="mangaTitle" class="manga-reader-title">—</span>
       <div class="manga-reader-controls">
-        <select id="mangaMode" class="manga-reader-select" aria-label="Mode">
+        <select id="mangaMode" class="manga-reader-select" aria-label="Mode de lecture">
           <option value="single">Page par page</option>
           <option value="webtoon">Webtoon (scroll)</option>
         </select>
         <select id="mangaChap" class="manga-reader-select" aria-label="Chapitre"></select>
-        <button id="mangaPrev" class="manga-reader-btn">‹ Préc.</button>
-        <span id="mangaCounter" class="manga-reader-btn" style="cursor:default">— / —</span>
-        <button id="mangaNext" class="manga-reader-btn">Suiv. ›</button>
+        <button id="mangaPrev" class="manga-reader-btn" aria-label="Page précédente">‹</button>
+        <span id="mangaCounter" class="manga-reader-btn" style="cursor:default;font-variant-numeric:tabular-nums">— / —</span>
+        <button id="mangaNext" class="manga-reader-btn" aria-label="Page suivante">›</button>
         <button id="mangaClose" class="manga-reader-btn manga-close-btn" aria-label="Fermer">✕</button>
       </div>
     </header>
@@ -618,7 +663,23 @@
     <div id="mangaToast" class="manga-reader-toast" aria-live="polite"></div>
   </div>
 
-  <script src="js/app.js" defer></script>
+  <!-- LIGHTBOX GALERIE -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'illustration">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span id="lbTitle" class="lightbox-title"></span>
+        <span id="lbCount" class="lightbox-count"></span>
+        <button class="lightbox-btn" id="lbClose" aria-label="Fermer">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Image précédente">‹</button>
+        <img id="lbImg" class="lightbox-img" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Image suivante">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=2027" defer></script>
 
   <!-- GA4 SPA PAGE VIEW TRACKING -->
   <script>
@@ -636,9 +697,6 @@
     window.addEventListener('popstate', sendPageView);
   </script>
 
-</body>
-
-</html>
 </body>
 
 </html>

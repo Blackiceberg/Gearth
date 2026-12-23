@@ -67,44 +67,38 @@ window.addEventListener('hashchange', function () {
 
 /* — SPA — */
 const pages = document.querySelectorAll('.page');
-const links = document.querySelectorAll('a[data-page]');
 
 function showPage(id) {
   pages.forEach(p => p.classList.toggle('active', p.id === id));
-  links.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+  document.querySelectorAll('a[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === id));
 }
 
-links.forEach(a => a.addEventListener('click', e => {
-  e.preventDefault();
-
-  const targetPage = a.dataset.page;
-  const href = a.getAttribute('href');          // ex: "#illu-2"
-  const anchor = href && href !== '#' + targetPage ? href : null;
-
+function navigate(targetPage, href) {
+  const anchor = href && href.startsWith('#') && href !== '#' + targetPage ? href : null;
   showPage(targetPage);
-
-  // Si c'est un lien vers une ancre interne (ex: #illu-2)
   if (anchor) {
-    // Attendre que la section soit rendue (display:block) avant de scroller
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const target = document.querySelector(anchor);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const target = document.querySelector(anchor);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
   } else {
-    // Pas d'ancre â†’ remonter en haut de la section
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
   history.replaceState(null, '', href || '#' + targetPage);
-}));
+}
+
+// Délégation : fonctionne aussi pour les liens créés dynamiquement (feed d'accueil)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-page]');
+  if (!a) return;
+  e.preventDefault();
+  navigate(a.dataset.page, a.getAttribute('href'));
+});
 
 // Chargement initial
 const initHash = location.hash.slice(1);
-showPage(initHash || 'index');
+if (document.getElementById(initHash)) showPage(initHash);
+else showPage('index');
 /* â€” DONNÃ‰ES CHAPITRES â€” */
 const DATA = {
   'ch1': {
@@ -412,13 +406,13 @@ const MR = {
   toast: document.getElementById('mangaToast'),
   ch: null, p: 0, timer: null,
 
-  open(id) { this.ch = id; this.p = 0; this.el.classList.add('active'); document.body.style.overflow = 'hidden'; this._render(); },
+  open(id, start = 0) { this.ch = id; this.p = start; this.el.classList.add('active'); document.body.style.overflow = 'hidden'; this._render(start); },
   close() { this.el.classList.remove('active'); document.body.style.overflow = ''; },
 
-  _render() {
+  _render(start = 0) {
     const d = DATA[this.ch]; if (!d) return;
     this.title.textContent = d.title;
-    this._buildChap(); this._buildThumbs(d.pages); this._go(0);
+    this._buildChap(); this._buildThumbs(d.pages); this._go(start);
   },
 
   _go(i) {
@@ -431,6 +425,7 @@ const MR = {
     this.thumbs.querySelectorAll('.manga-thumb-item').forEach((t, j) => t.classList.toggle('active', j === i));
     const a = this.thumbs.querySelector('.manga-thumb-item.active');
     if (a) a.scrollIntoView({ inline: 'center', block: 'nearest' });
+    saveProgress(this.ch, i); updateChapterCards();
   },
 
   next() { const d = DATA[this.ch]; if (d && this.p < d.pages.length - 1) this._go(this.p + 1); else this._toast('Fin du chapitre'); },
@@ -480,7 +475,194 @@ document.addEventListener('keydown', e => {
 let tx = 0;
 MR.el?.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 MR.el?.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) dx < 0 ? MR.next() : MR.prev(); });
-document.querySelectorAll('[data-manga-open]').forEach(el => el.addEventListener('click', () => MR.open(el.dataset.mangaOpen)));
+// Délégation : couvre la nav, la grille BD et les cartes de l'accueil
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-manga-open]');
+  if (!el) return;
+  MR.open(el.dataset.mangaOpen);
+});
+
+/* — PROGRESSION DE LECTURE — */
+const PROGRESS_KEY = 'fantaryou:progress';
+function saveProgress(ch, p) {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ch, p })); } catch (_) { }
+}
+function lastRead() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+    return v && DATA[v.ch] ? v : null;
+  } catch (_) { return null; }
+}
+function updateChapterCards() {
+  const last = lastRead();
+  document.querySelectorAll('[data-chapter-card]').forEach(card => {
+    const id = card.dataset.chapterCard;
+    const d = DATA[id]; if (!d) return;
+    const total = d.pages.length;
+    const pagesEl = card.querySelector('[data-chapter-pages]');
+    const fill = card.querySelector('[data-chapter-fill]');
+    const state = card.querySelector('[data-chapter-state]');
+    if (pagesEl) pagesEl.textContent = total + ' pages';
+    if (last && last.ch === id) {
+      const p = Math.min(last.p, total - 1);
+      if (fill) fill.style.width = (total > 1 ? p / (total - 1) * 100 : 100) + '%';
+      if (state) state.textContent = p >= total - 1 ? 'Chapitre terminé' : 'Page ' + (p + 1) + ' / ' + total;
+    } else {
+      if (fill) fill.style.width = '0%';
+      if (state) state.textContent = card.classList.contains('is-new') ? 'Nouveau · non commencé' : 'Non commencé';
+    }
+  });
+  const btn = document.getElementById('bdContinue');
+  const label = document.getElementById('bdContinueLabel');
+  if (btn && label) {
+    if (last) {
+      btn.dataset.chapter = last.ch;
+      const d = DATA[last.ch];
+      const p = Math.min(last.p, d.pages.length - 1);
+      label.textContent = 'Continuer · ' + d.title + ' · p.' + (p + 1);
+    } else {
+      btn.dataset.chapter = 'ch8';
+      label.textContent = 'Lire le chapitre 8';
+    }
+  }
+}
+document.getElementById('bdContinue')?.addEventListener('click', e => {
+  const last = lastRead();
+  const ch = e.currentTarget.dataset.chapter || 'ch8';
+  MR.open(ch, last && last.ch === ch ? last.p : 0);
+});
+updateChapterCards();
+
+/* — FEED ACCUEIL : DERNIERS CONTENUS PAR CATÉGORIE — */
+const LATEST = [
+  {
+    cat: 'BD', date: 'Déc. 2026', title: 'Fantaryou — Chapitre 8', badge: 'Nouveau',
+    desc: 'Le nouveau chapitre est en ligne. Lecture page par page ou en scroll vertical.',
+    img: 'assets/img/bd/fantaryou/8/0.jpg', cta: 'Lire', manga: 'ch8', featured: true
+  },
+  {
+    cat: 'Illustration', date: 'Dernière série', title: 'Partie III',
+    desc: 'Trois nouvelles planches abstraites à agrandir dans la galerie.',
+    img: 'assets/img/illustrations/abstact/017.jpg', cta: 'Voir', page: 'illustration', href: '#illu-3'
+  },
+  {
+    cat: 'Boutique', date: 'Hammani', title: 'T-shirt col montant écologique',
+    desc: 'Le dernier article disponible sur la boutique Hammani.',
+    img: 'assets/img/model-1.jpg', cta: 'Voir l\'article',
+    url: 'https://hammani.org/produit/t-shirt-col-montant-ecologique-unisexe/'
+  },
+  {
+    cat: 'Game', date: 'Dernier jeu', title: 'Ferme des premières récoltes',
+    desc: 'Le dernier jeu en ligne : gérez votre ferme dans le navigateur.',
+    img: 'assets/img/lesFilles.png', cta: 'Jouer',
+    url: 'https://ferme-premieres-recoltes-react-verc.vercel.app/'
+  },
+  {
+    cat: 'Blog · Jardinage', date: '2026', title: 'Le potager',
+    desc: 'Fiches des légumes et carnet de saison.',
+    img: 'assets/img/jardinage/legumes/tomates.jpg', cta: 'Ouvrir', page: 'jardinage', href: '#jardinage'
+  }
+];
+
+(function renderLatest() {
+  const feed = document.getElementById('latestFeed');
+  if (!feed) return;
+  feed.innerHTML = '';
+  LATEST.forEach(item => {
+    const el = document.createElement(item.manga ? 'button' : 'a');
+    el.className = 'latest-card' + (item.featured ? ' is-featured' : '');
+    if (item.manga) { el.type = 'button'; el.dataset.mangaOpen = item.manga; }
+    else if (item.url) { el.href = item.url; el.target = '_blank'; el.rel = 'noopener'; }
+    else { el.href = item.href || '#' + item.page; el.dataset.page = item.page; }
+    el.innerHTML =
+      '<span class="latest-media"><img src="' + item.img + '" alt="" loading="lazy">' +
+      '<span class="latest-cat">' + item.cat + '</span>' +
+      (item.badge ? '<span class="latest-badge">' + item.badge + '</span>' : '') + '</span>' +
+      '<span class="latest-body"><span class="latest-date">' + item.date + '</span>' +
+      '<span class="latest-title">' + item.title + '</span>' +
+      '<span class="latest-desc">' + item.desc + '</span>' +
+      '<span class="latest-cta">' + item.cta + '</span></span>';
+    feed.appendChild(el);
+  });
+})();
+
+/* — GALERIE ILLUSTRATION : LIGHTBOX — */
+const LB = {
+  el: document.getElementById('lightbox'),
+  img: document.getElementById('lbImg'),
+  title: document.getElementById('lbTitle'),
+  count: document.getElementById('lbCount'),
+  items: [], idx: 0,
+  open(list, i) {
+    this.items = list; this.idx = i;
+    this.el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    this._show();
+    document.getElementById('lbClose').focus();
+  },
+  close() {
+    this.el.classList.remove('active');
+    document.body.style.overflow = '';
+  },
+  _show() {
+    const it = this.items[this.idx]; if (!it) return;
+    this.img.classList.add('is-switching');
+    const src = it.dataset.art;
+    const pre = new Image();
+    pre.onload = () => {
+      this.img.src = src;
+      this.img.alt = it.dataset.artTitle || '';
+      this.title.textContent = it.dataset.artTitle || '';
+      this.count.textContent = (this.idx + 1) + ' / ' + this.items.length;
+      this.img.classList.remove('is-switching');
+    };
+    pre.src = src;
+  },
+  next() { this.idx = (this.idx + 1) % this.items.length; this._show(); },
+  prev() { this.idx = (this.idx - 1 + this.items.length) % this.items.length; this._show(); }
+};
+
+document.querySelectorAll('.art-card').forEach((card, i, all) => {
+  card.addEventListener('click', () => {
+    const part = card.closest('.art-grid');
+    const list = part ? [...part.querySelectorAll('.art-card')] : [...all];
+    LB.open(list, list.indexOf(card));
+  });
+});
+
+if (LB.el) {
+  document.getElementById('lbClose')?.addEventListener('click', () => LB.close());
+  document.getElementById('lbPrev')?.addEventListener('click', () => LB.prev());
+  document.getElementById('lbNext')?.addEventListener('click', () => LB.next());
+  LB.el.addEventListener('click', e => {
+    if (e.target === LB.el || e.target.classList.contains('lightbox-stage')) LB.close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!LB.el.classList.contains('active')) return;
+    if (e.key === 'Escape') LB.close();
+    if (e.key === 'ArrowRight') LB.next();
+    if (e.key === 'ArrowLeft') LB.prev();
+  });
+  let ltx = 0;
+  LB.el.addEventListener('touchstart', e => { ltx = e.touches[0].clientX; }, { passive: true });
+  LB.el.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - ltx;
+    if (Math.abs(dx) > 50) dx < 0 ? LB.next() : LB.prev();
+  });
+}
+
+/* — TILT LUDIQUE (pointeur fin uniquement) — */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.art-card, .chapter-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = 'perspective(900px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 10).toFixed(2) + 'deg) translateY(-6px) scale(1.02)';
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+}
 
 /* â€” ACCORDÃ‰ON NAV â€” */
 document.querySelectorAll('.nav-toggle').forEach(btn => {
